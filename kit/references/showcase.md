@@ -1,10 +1,11 @@
 # Showcase — finished Blyth games to learn from
 
-Skim the game for your genre before you build. Don't read it whole: search for the named functions.
-Every game here passes `verify` and `ad-check`. Paths are relative to `playable-lab/` in the Blyth repo.
+These are finished games on Blyth Arcade (https://blyth.ai/arcade). Every one passes `verify` and `ad-check`.
+Two of them ship with this kit as full source: Lane Dash (`examples/runner-3d`) and Fruit Rush (`examples/catcher-2d`).
+For the others, this page names the pattern and the helpers to write; play the game on Blyth Arcade to see it in action.
 
 ## Which game to study
-Folders are `showcase/<slug>`; Lane Dash and Fruit Rush live in `examples/`.
+The Study column gives each game's slug; Lane Dash and Fruit Rush are the two examples in this kit.
 
 | Genre | Study | Shows |
 |---|---|---|

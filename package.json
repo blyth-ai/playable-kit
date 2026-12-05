@@ -1,6 +1,6 @@
 {
   "name": "@blyth/playable-kit",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Make playable mobile games and playable ads with your AI agent: the Blyth Play Kernel, build and verify tools, reference games and the SKILL.md workflow.",
   "keywords": [
     "playable-ads",

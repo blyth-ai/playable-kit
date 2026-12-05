@@ -18,7 +18,7 @@ if (existsSync(target) && readdirSync(target).length) {
 mkdirSync(target, { recursive: true });
 cpSync(kit, target, { recursive: true });
 const rel = path.relative(process.cwd(), target) || '.';
-console.log(`Blyth Playable kit 0.1.2 written to ${rel}
+console.log(`Blyth Playable kit 0.1.3 written to ${rel}
 
 Next:
   cd ${rel}

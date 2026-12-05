@@ -7,7 +7,7 @@ description: Build a playable HTML5 mobile game (and playable-ad-ready build) fr
 
 You turn a game idea into ONE self-contained `index.html` (≤ 5 MB, no network) that runs on
 phones and desktops, exposes tunable parameters for marketers, and passes the automated
-verification. You work in three phases (plus a fourth, Publish to Explore, inside the Blyth repo).
+verification. You work in three phases.
 Each phase closes before the next one starts.
 
 **This skill's folder** (the directory containing this SKILL.md) holds:
@@ -30,7 +30,7 @@ Each phase closes before the next one starts.
 ## Phase 1 — PLAN (no game code yet)
 
 1. Read `references/game-design.md`, your genre in `references/genres.md`, `references/ad-funnel.md`,
-   `references/art-direction.md` and `references/kernel-api.md`. Skim the game `references/showcase.md` names for your genre.
+   `references/art-direction.md` and `references/kernel-api.md`. Read the `references/showcase.md` entry for your genre.
 2. Decide in your reasoning: experience formula, core loop, controls (touch AND keyboard),
    win and lose conditions, the 3 levels (L1 teach-and-win, L2 harder win, L3 "HARD LEVEL!" trap),
    the near-miss (what "progress" means and what visibly goes wrong at ~90 %), 2D or 3D, orientation,
@@ -126,27 +126,6 @@ cd "$LAB" && node tools/build.mjs game && node tools/verify.mjs game/dist/index.
     the marketer params, verify result, known issues.
   - Otherwise: tell the user where `game/dist/index.html` is (it opens in any browser).
 - Final chat reply: 3–5 plain sentences for a non-technical user. No file paths, no tooling words.
-
-## Phase 4 — PUBLISH TO EXPLORE (only inside the Blyth repo, `~/Desktop/blythtr`)
-Explore cards live in `public/playable-presets/<slug>/` and `src/lib/playable-presets.ts`.
-1. Poster and preview (pick `--at` so the poster lands on the most exciting second):
-   ```bash
-   cd playable-lab && node tools/capture-preset.mjs showcase/<slug>/dist/index.html ../public/playable-presets/<slug> --seconds 8 --at <s>
-   ```
-   This writes `game.html`, `poster.jpg`, `poster-portrait.jpg` and `preview.webm`. Look at both posters.
-2. `showcase/<slug>/preset.json`: `{ "title", "slug", "category", "game_type", "dimension", "tagline", "prompt" }`.
-   `prompt` is a rich 90–140-word English prompt a user could paste to recreate the game; `tagline` is short, sentence case.
-3. Add an entry to `PLAYABLE_PRESETS` in `src/lib/playable-presets.ts` (before `lane-dash`):
-   ```ts
-   { slug: 'sky-hop', title: 'Sky Hop', category: 'adventure', gameType: 'adventure', dimension: '2d', priority: 18,
-     tagline: 'Bounce to the stars', prompt: '<preset.json prompt>', files: files('sky-hop') },
-   ```
-   `category` ∈ shooters | runners | adventure | puzzles | strategy | maze | simulation | action | crowd |
-   racing | party | pull-the-pin | eat-grow | arcade. A smaller `priority` shows first.
-4. `npx tsc --noEmit` and `npx eslint src/lib/playable-presets.ts`, then open `/playable` and try the card,
-   the viewer and Customize (the Ad group must be there).
-5. When the kernel changes, rebuild every game and copy `showcase/<slug>/dist/index.html` to
-   `public/playable-presets/<slug>/game.html` (the HTML carries the kernel).
 
 ## Art and sound with Blyth (optional, spends the user's credits)
 Shapes, colours, pixel sprites drawn in code and the kernel's procedural sound cost nothing and are the

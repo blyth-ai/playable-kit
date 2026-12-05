@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 (2026-12-05)
+
+- Docs: `SKILL.md` no longer has the Blyth-internal "Publish to Explore" phase; the workflow is the three phases
+  (plan, build, verify and deliver). `references/showcase.md` now says which games ship with the kit and points to Blyth
+  Arcade for the rest, instead of folders that are not in the kit. No change to the kernel or the tools.
+
 ## 0.1.2 (2026-11-25)
 
 - Kernel: game sound now starts on the first tap on phones. Before, iOS stayed silent and Android started only from the
